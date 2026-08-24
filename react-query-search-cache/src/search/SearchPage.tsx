@@ -12,7 +12,10 @@ export function SearchPage() {
 
   const search = useRecordSearch(applied);
   const totalPages = Math.max(1, Math.ceil((search.data?.total ?? 0) / applied.pageSize));
-  const servedFromCache = search.isFetched && !search.isFetching && search.isStale === false;
+  // isFetchedAfterMount is false when this page remounts and React Query
+  // already has a fresh result — the case we care about after Back.
+  const servedFromCacheOnThisMount =
+    Boolean(search.data) && !search.isFetching && !search.isFetchedAfterMount;
 
   function applyCriteria(next: SearchCriteria) {
     saveLastSearchCriteria(queryClient, next);
@@ -37,7 +40,7 @@ export function SearchPage() {
         </div>
         <CacheBadge
           fetching={search.isFetching}
-          fromCache={servedFromCache}
+          fromCache={servedFromCacheOnThisMount}
           fetchedAt={search.data?.fetchedAt}
         />
       </header>
@@ -152,6 +155,9 @@ function CacheBadge({
   }
   if (fromCache && fetchedAt) {
     return <span className="badge badge-cache">Served from React Query cache · {fetchedAt}</span>;
+  }
+  if (fetchedAt) {
+    return <span className="badge">Fetched from API · cached until stale · {fetchedAt}</span>;
   }
   return <span className="badge">Waiting for search</span>;
 }
