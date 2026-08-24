@@ -1,0 +1,187 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.45;
+  color: #15202b;
+  background: #eef2f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d7dee7;
+  border-radius: 12px;
+  padding: 20px 22px 24px;
+  box-shadow: 0 8px 24px rgb(16 24 40 / 6%);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: 1fr 180px auto;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #c5ced8;
+}
+
+button {
+  background: #0b5cab;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: end;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.grid-wrap {
+  overflow: auto;
+  border: 1px solid #d7dee7;
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+th {
+  background: #f7f9fb;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pager {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.muted {
+  color: #5b6775;
+}
+
+.error {
+  color: #b42318;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #e8edf3;
+}
+
+.badge-cache {
+  background: #d7f5e5;
+  color: #0b6b3a;
+}
+
+.badge-network {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+
+.status {
+  text-transform: capitalize;
+}
+
+.status-active {
+  color: #0b6b3a;
+}
+
+.status-pending {
+  color: #8a5a00;
+}
+
+.status-inactive {
+  color: #5b6775;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 12px;
+}
+
+.detail dt {
+  font-weight: 600;
+  color: #5b6775;
+}
+
+.detail dd {
+  margin: 0;
+}
+
+a {
+  color: #0b5cab;
+}
+
+@media (max-width: 720px) {
+  .search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-header {
+    flex-direction: column;
+  }
+}
